@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, OrbitControls, Sphere, Octahedron, Box, Torus, Points, PointMaterial, Html } from '@react-three/drei';
+import { Float, OrbitControls, Sphere, Octahedron, Torus, Points, PointMaterial, Html } from '@react-three/drei';
 import * as THREE from 'three';
 
 const techData = {
@@ -9,7 +9,8 @@ const techData = {
     category: 'Database',
     description: 'Document-oriented NoSQL database',
     color: '#10b981',
-    pos: [0, 1.85, 0],
+    posDesktop: [0, 1.85, 0],
+    posMobile: [0, 1.6, 0],
     icon: '🍃'
   },
   express: {
@@ -17,7 +18,8 @@ const techData = {
     category: 'Backend Framework',
     description: 'Lightweight Node.js framework for APIs',
     color: '#f8fafc',
-    pos: [2.3, 0, 0],
+    posDesktop: [2.3, 0, 0],
+    posMobile: [1.7, 0, 0],
     icon: '⚡'
   },
   react: {
@@ -25,7 +27,8 @@ const techData = {
     category: 'Frontend Library',
     description: 'Library for building interactive user interfaces',
     color: '#00f0ff',
-    pos: [-2.3, 0, 0],
+    posDesktop: [-2.3, 0, 0],
+    posMobile: [-1.7, 0, 0],
     icon: '⚛️'
   },
   node: {
@@ -33,7 +36,8 @@ const techData = {
     category: 'Runtime',
     description: 'JavaScript runtime for server-side applications',
     color: '#22c55e',
-    pos: [0, -1.85, 0],
+    posDesktop: [0, -1.85, 0],
+    posMobile: [0, -1.6, 0],
     icon: '🟢'
   }
 };
@@ -41,21 +45,21 @@ const techData = {
 // Data particles traveling along connection lines
 function ConnectionParticles({ expansionProgress }) {
   const pointsRef = useRef();
-  const count = 60;
+  const count = 70;
 
   const { positions } = useMemo(() => {
     const coords = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      coords[i * 3] = (Math.random() - 0.5) * 4;
-      coords[i * 3 + 1] = (Math.random() - 0.5) * 4;
-      coords[i * 3 + 2] = (Math.random() - 0.5) * 0.5;
+      coords[i * 3] = (Math.random() - 0.5) * 4.2;
+      coords[i * 3 + 1] = (Math.random() - 0.5) * 4.2;
+      coords[i * 3 + 2] = (Math.random() - 0.5) * 0.6;
     }
     return { positions: coords };
   }, []);
 
   useFrame((state, delta) => {
     if (pointsRef.current && expansionProgress > 0.1) {
-      pointsRef.current.rotation.z += delta * 0.5;
+      pointsRef.current.rotation.z += delta * 0.6;
     }
   });
 
@@ -66,65 +70,65 @@ function ConnectionParticles({ expansionProgress }) {
       <PointMaterial
         transparent
         color="#00f0ff"
-        size={0.045}
+        size={0.048}
         sizeAttenuation
         depthWrite={false}
-        opacity={0.8 * expansionProgress}
+        opacity={0.85 * expansionProgress}
       />
     </Points>
   );
 }
 
 // 3D Core & Node Visualization Mesh Scene
-function Mern3DScene({ isHovered, activeTech, setActiveTech, expansionProgress, setExpansionProgress }) {
+function Mern3DScene({ isExpanded, activeTech, setActiveTech, expansionProgress, setExpansionProgress, isMobile }) {
   const coreMeshRef = useRef();
   const outerRingRef = useRef();
   const groupRef = useRef();
 
   useFrame((state, delta) => {
     // Lerp expansion factor smooth interpolation (0 -> 1)
-    const targetExpansion = isHovered ? 1 : 0;
-    setExpansionProgress((prev) => THREE.MathUtils.lerp(prev, targetExpansion, delta * 5));
+    const targetExpansion = isExpanded ? 1 : 0;
+    setExpansionProgress((prev) => THREE.MathUtils.lerp(prev, targetExpansion, delta * 6));
 
     const time = state.clock.getElapsedTime();
 
     if (coreMeshRef.current) {
-      // Rotation speeds up smoothly when mouse is near
-      const rotationSpeed = 0.4 + expansionProgress * 0.8;
+      // Rotation speeds up smoothly when active/hovered
+      const rotationSpeed = 0.5 + expansionProgress * 0.9;
       coreMeshRef.current.rotation.y += delta * rotationSpeed;
-      coreMeshRef.current.rotation.x = Math.sin(time * 0.8) * 0.15;
+      coreMeshRef.current.rotation.x = Math.sin(time * 1.2) * 0.2;
       
-      // Proximity scale reaction (1 -> 1.18)
-      const scaleVal = 1 + expansionProgress * 0.18;
+      // Proximity scale reaction (1 -> 1.2)
+      const scaleVal = 1 + expansionProgress * 0.2 + Math.sin(time * 2) * 0.04;
       coreMeshRef.current.scale.setScalar(scaleVal);
     }
 
     if (outerRingRef.current) {
-      outerRingRef.current.rotation.z -= delta * 0.6;
-      outerRingRef.current.rotation.y += delta * 0.3;
+      outerRingRef.current.rotation.z -= delta * 0.7;
+      outerRingRef.current.rotation.y += delta * 0.4;
     }
   });
 
   return (
     <group ref={groupRef}>
       {/* Central 3D MERN Technology Core */}
-      <Float speed={2} rotationIntensity={0.3} floatIntensity={0.8}>
+      <Float speed={2.5} rotationIntensity={0.5} floatIntensity={1.2}>
         <group ref={coreMeshRef}>
           {/* Inner Glowing Core */}
           <Octahedron args={[0.9, 0]}>
             <meshStandardMaterial
               color="#00f0ff"
               emissive="#3b82f6"
-              emissiveIntensity={0.6 + expansionProgress * 0.5}
-              roughness={0.2}
-              metalness={0.8}
+              emissiveIntensity={0.7 + expansionProgress * 0.6}
+              roughness={0.15}
+              metalness={0.85}
               wireframe={false}
             />
           </Octahedron>
 
           {/* Outer Cyber Wireframe Ring */}
           <group ref={outerRingRef}>
-            <Torus args={[1.25, 0.02, 16, 64]}>
+            <Torus args={[1.28, 0.025, 16, 64]}>
               <meshBasicMaterial color="#8b5cf6" wireframe />
             </Torus>
           </group>
@@ -137,11 +141,13 @@ function Mern3DScene({ isHovered, activeTech, setActiveTech, expansionProgress, 
       {/* Expanded Technology 3D Nodes */}
       {Object.entries(techData).map(([key, item]) => {
         const isNodeHovered = activeTech?.name === item.name;
+        const targetPos = isMobile ? item.posMobile : item.posDesktop;
+        
         // Interpolate position outward based on expansionProgress
         const currentPos = [
-          item.pos[0] * expansionProgress,
-          item.pos[1] * expansionProgress,
-          item.pos[2] * expansionProgress
+          targetPos[0] * expansionProgress,
+          targetPos[1] * expansionProgress,
+          targetPos[2] * expansionProgress
         ];
 
         return (
@@ -161,14 +167,14 @@ function Mern3DScene({ isHovered, activeTech, setActiveTech, expansionProgress, 
                   color={isNodeHovered ? item.color : '#3b82f6'}
                   linewidth={2}
                   transparent
-                  opacity={0.6 * expansionProgress}
+                  opacity={0.7 * expansionProgress}
                 />
               </line>
             )}
 
             {/* Individual Node 3D Shape */}
             {expansionProgress > 0.05 && (
-              <Float speed={3} rotationIntensity={0.5} floatIntensity={0.5}>
+              <Float speed={3.2} rotationIntensity={0.6} floatIntensity={0.8}>
                 <mesh
                   onPointerOver={(e) => {
                     e.stopPropagation();
@@ -178,36 +184,40 @@ function Mern3DScene({ isHovered, activeTech, setActiveTech, expansionProgress, 
                     e.stopPropagation();
                     setActiveTech(item);
                   }}
-                  scale={isNodeHovered ? 1.25 : 1}
+                  scale={isNodeHovered ? 1.3 : 1}
                 >
-                  <Sphere args={[0.35, 32, 32]}>
+                  <Sphere args={[0.38, 32, 32]}>
                     <meshStandardMaterial
                       color={item.color}
                       emissive={item.color}
-                      emissiveIntensity={isNodeHovered ? 0.9 : 0.4}
-                      roughness={0.2}
-                      metalness={0.8}
+                      emissiveIntensity={isNodeHovered ? 1 : 0.5}
+                      roughness={0.15}
+                      metalness={0.85}
                     />
                   </Sphere>
                 </mesh>
 
                 {/* Html Label & Info Panel Component on Node */}
                 <Html
-                  position={[0, 0.5, 0]}
+                  position={[0, 0.52, 0]}
                   center
-                  distanceFactor={6}
+                  distanceFactor={isMobile ? 5.2 : 6}
                   style={{
-                    transition: 'all 0.3s ease-out',
-                    opacity: expansionProgress > 0.4 ? 1 : 0,
-                    pointerEvents: expansionProgress > 0.4 ? 'auto' : 'none'
+                    transition: 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                    opacity: expansionProgress > 0.3 ? 1 : 0,
+                    transform: `scale(${expansionProgress > 0.3 ? 1 : 0.8})`,
+                    pointerEvents: expansionProgress > 0.3 ? 'auto' : 'none'
                   }}
                 >
                   <div
-                    onClick={() => setActiveTech(item)}
-                    className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-bold whitespace-nowrap cursor-pointer transition-all duration-300 ${
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveTech(item);
+                    }}
+                    className={`px-3.5 py-2 rounded-xl border text-xs font-mono font-bold whitespace-nowrap cursor-pointer transition-all duration-300 shadow-lg ${
                       isNodeHovered
-                        ? 'bg-slate-900 border-cyan-400 text-cyan-300 shadow-[0_0_15px_#00f0ff] scale-110'
-                        : 'bg-slate-950/90 border-white/10 text-slate-200 hover:border-cyan-400/50'
+                        ? 'bg-slate-900 border-cyan-400 text-cyan-300 shadow-[0_0_20px_#00f0ff] scale-110'
+                        : 'bg-slate-950/95 border-white/15 text-slate-200 hover:border-cyan-400/60'
                     }`}
                   >
                     <span className="mr-1.5">{item.icon}</span>
@@ -224,12 +234,19 @@ function Mern3DScene({ isHovered, activeTech, setActiveTech, expansionProgress, 
 }
 
 export default function Mern3D() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [activeTech, setActiveTech] = useState(null);
   const [expansionProgress, setExpansionProgress] = useState(0);
   const [webGLAvailable, setWebGLAvailable] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
     try {
       const canvas = document.createElement('canvas');
       const hasWebGL = !!(
@@ -240,13 +257,12 @@ export default function Mern3D() {
     } catch (e) {
       setWebGLAvailable(false);
     }
+
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Handle tap outside on mobile to collapse
-  const handleContainerClick = () => {
-    if (!isHovered) {
-      setIsHovered(true);
-    }
+  const handleTouch = () => {
+    setIsExpanded((prev) => !prev);
   };
 
   return (
@@ -256,22 +272,24 @@ export default function Mern3D() {
       className="relative w-full py-6 my-4"
     >
       <div
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => !isMobile && setIsExpanded(true)}
         onMouseLeave={() => {
-          setIsHovered(false);
-          setActiveTech(null);
+          if (!isMobile) {
+            setIsExpanded(false);
+            setActiveTech(null);
+          }
         }}
-        onClick={handleContainerClick}
-        className={`relative w-full rounded-3xl border transition-all duration-500 overflow-hidden bg-slate-950/80 glass-panel ${
-          isHovered
-            ? 'border-cyan-400/60 shadow-[0_0_50px_rgba(0,240,255,0.2)]'
-            : 'border-white/10 hover:border-cyan-500/30'
+        onClick={handleTouch}
+        className={`relative w-full rounded-3xl border transition-all duration-500 overflow-hidden bg-slate-950/85 glass-panel ${
+          isExpanded
+            ? 'border-cyan-400/60 shadow-[0_0_50px_rgba(0,240,255,0.25)]'
+            : 'border-white/10 hover:border-cyan-500/40'
         }`}
       >
         {/* Title Bar & Status */}
-        <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between z-20 relative">
+        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between z-20 relative">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-600 to-emerald-500 p-[1px] shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-600 to-emerald-500 p-[1px] shadow-[0_0_15px_rgba(0,240,255,0.3)] animate-pulse">
               <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center font-mono font-bold text-xs text-white">
                 MERN
               </div>
@@ -280,72 +298,76 @@ export default function Mern3D() {
               <h3 className="text-base font-bold font-display text-white tracking-wide">
                 INTERACTIVE MERN STACK 3D CORE
               </h3>
-              <p className="text-xs font-mono text-slate-400">
-                {isHovered
-                  ? '⚡ MERN Stack Expanded — Hover or tap nodes to inspect layers'
-                  : 'Move cursor close or tap to expand MongoDB, Express, React & Node'}
+              <p className="text-xs font-mono text-cyan-400">
+                {isExpanded
+                  ? '⚡ Tap or hover technology nodes to inspect details'
+                  : 'Tap or hover cursor to expand 3D MERN stack'}
               </p>
             </div>
           </div>
 
           <button
-            onClick={() => setIsHovered(!isHovered)}
-            className="px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs font-mono text-cyan-400 hover:border-cyan-400 transition-colors"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsExpanded(!isExpanded);
+            }}
+            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs font-mono text-cyan-300 hover:bg-cyan-950 transition-colors shadow-sm"
           >
-            {isHovered ? 'Collapse Stack' : 'Expand Stack'}
+            {isExpanded ? 'Collapse' : 'Expand'}
           </button>
         </div>
 
         {/* 3D Canvas / Fallback Area */}
-        <div className="relative w-full h-[380px] sm:h-[440px] flex items-center justify-center">
+        <div className="relative w-full h-[380px] sm:h-[450px] flex items-center justify-center">
           {/* Ambient Glows */}
-          <div className="absolute w-64 h-64 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none" />
-          <div className="absolute w-64 h-64 rounded-full bg-purple-600/15 blur-3xl pointer-events-none delay-500" />
+          <div className="absolute w-72 h-72 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none animate-pulse-slow" />
+          <div className="absolute w-72 h-72 rounded-full bg-purple-600/20 blur-3xl pointer-events-none delay-500" />
 
           {webGLAvailable ? (
             <Canvas
-              camera={{ position: [0, 0, 5.8], fov: 48 }}
+              camera={{ position: [0, 0, isMobile ? 5.2 : 5.8], fov: isMobile ? 52 : 48 }}
               gl={{ antialias: true, alpha: true }}
               className="w-full h-full"
             >
-              <ambientLight intensity={0.7} />
-              <directionalLight position={[10, 10, 5]} intensity={1.5} color="#00f0ff" />
-              <pointLight position={[-10, -10, -5]} intensity={1} color="#8b5cf6" />
+              <ambientLight intensity={0.8} />
+              <directionalLight position={[10, 10, 5]} intensity={1.8} color="#00f0ff" />
+              <pointLight position={[-10, -10, -5]} intensity={1.2} color="#8b5cf6" />
 
               <Mern3DScene
-                isHovered={isHovered}
+                isExpanded={isExpanded}
                 activeTech={activeTech}
                 setActiveTech={setActiveTech}
                 expansionProgress={expansionProgress}
                 setExpansionProgress={setExpansionProgress}
+                isMobile={isMobile}
               />
 
               <OrbitControls
                 enableZoom={false}
                 enablePan={false}
-                autoRotate={!isHovered}
-                autoRotateSpeed={0.8}
-                maxPolarAngle={Math.PI / 1.6}
-                minPolarAngle={Math.PI / 2.5}
+                autoRotate={true}
+                autoRotateSpeed={isExpanded ? 0.3 : 1.2}
+                maxPolarAngle={Math.PI / 1.5}
+                minPolarAngle={Math.PI / 2.6}
               />
             </Canvas>
           ) : (
-            <FallbackMernCss isHovered={isHovered} activeTech={activeTech} setActiveTech={setActiveTech} />
+            <FallbackMernCss activeTech={activeTech} setActiveTech={setActiveTech} />
           )}
 
-          {/* Smooth Glass Information Panel on Node Hover */}
+          {/* Smooth Glass Information Panel on Node Hover/Tap */}
           {activeTech && (
-            <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md p-4 rounded-2xl bg-slate-900/95 border border-cyan-400/50 shadow-[0_0_25px_rgba(0,240,255,0.3)] backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 z-30">
-              <div className="flex items-center justify-between mb-1">
+            <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md p-4 rounded-2xl bg-slate-900/95 border border-cyan-400/60 shadow-[0_0_30px_rgba(0,240,255,0.35)] backdrop-blur-2xl animate-in fade-in slide-in-from-bottom-2 z-30">
+              <div className="flex items-center justify-between mb-1.5">
                 <h4 className="text-sm font-bold font-display text-white flex items-center gap-2">
                   <span>{activeTech.icon}</span>
                   <span>{activeTech.name}</span>
                 </h4>
-                <span className="px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/30 text-[10px] font-mono text-cyan-300">
+                <span className="px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/40 text-[10px] font-mono text-cyan-300">
                   {activeTech.category}
                 </span>
               </div>
-              <p className="text-xs text-slate-300 font-light leading-relaxed">
+              <p className="text-xs text-slate-200 font-light leading-relaxed">
                 "{activeTech.description}"
               </p>
             </div>
@@ -358,7 +380,7 @@ export default function Mern3D() {
 }
 
 // Fallback CSS Component for non-WebGL devices
-function FallbackMernCss({ isHovered, activeTech, setActiveTech }) {
+function FallbackMernCss({ activeTech, setActiveTech }) {
   return (
     <div className="flex flex-col items-center justify-center gap-6 p-6">
       <div className="w-24 h-24 rounded-full bg-cyan-500/10 border-2 border-cyan-400 flex items-center justify-center text-cyan-300 font-bold font-mono text-xl shadow-[0_0_30px_#00f0ff] animate-pulse">

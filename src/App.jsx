@@ -15,35 +15,42 @@ import ProblemSolving from './components/ProblemSolving';
 import GitHubIntegration from './components/GitHubIntegration';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import SmoothScroll from './components/SmoothScroll';
+import FluidBackground from './components/FluidBackground';
 
 export default function App() {
   return (
-    <div className="relative bg-[#030712] text-slate-100 min-h-screen font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* Desktop Custom Glowing Cursor */}
-      <CustomCursor />
+    <SmoothScroll>
+      <div className="relative bg-[#030712] text-slate-100 min-h-screen font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+        {/* Continuous Fluid Background Mesh Orbs */}
+        <FluidBackground />
 
-      {/* Floating Header Navbar */}
-      <Navbar />
+        {/* Desktop Custom Glowing Cursor */}
+        <CustomCursor />
 
-      {/* Main Sections */}
-      <main>
-        <Hero />
-        <AboutMe />
-        <Journey />
-        <TechStack />
-        <SkillPhilosophy />
-        <EduSphereSpotlight />
-        <OtherProjects />
-        <DeveloperStats />
-        <EducationAndCertifications />
-        <CurrentlyExploring />
-        <ProblemSolving />
-        <GitHubIntegration />
-        <ContactSection />
-      </main>
+        {/* Floating Header Navbar */}
+        <Navbar />
 
-      {/* Minimal Footer */}
-      <Footer />
-    </div>
+        {/* Main Sections */}
+        <main className="relative z-10">
+          <Hero />
+          <AboutMe />
+          <Journey />
+          <TechStack />
+          <SkillPhilosophy />
+          <EduSphereSpotlight />
+          <OtherProjects />
+          <DeveloperStats />
+          <EducationAndCertifications />
+          <CurrentlyExploring />
+          <ProblemSolving />
+          <GitHubIntegration />
+          <ContactSection />
+        </main>
+
+        {/* Minimal Footer */}
+        <Footer />
+      </div>
+    </SmoothScroll>
   );
 }
