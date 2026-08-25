@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Terminal, Copy, Check, Play, Sparkles } from 'lucide-react';
+import { Terminal, Copy, Check } from 'lucide-react';
 
 const codeTabs = [
   {
     id: 'developer',
     name: 'anurag.config.js',
-    language: 'javascript',
     code: `// Anurag — Full Stack Developer Identity
 const developer = {
   name: "Anurag",
@@ -22,7 +21,6 @@ console.log(\`Ready to build with \${developer.name}\`);`
   {
     id: 'edusphere',
     name: 'EduSphere.lms.js',
-    language: 'javascript',
     code: `// Flagship LMS Platform Architecture
 const EduSphere = {
   type: "Full Stack Learning Management System",
@@ -46,9 +44,32 @@ export default function DeveloperTerminal() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const renderCodeLine = (line) => {
+    if (line.startsWith('//')) {
+      return <span className="text-slate-500 italic">{line}</span>;
+    }
+
+    const parts = line.split(/(".*?"|`.*?`|\bconst\b|\breturn\b|\bfunction\b|\bdeveloper\b|\bEduSphere\b|\btrue\b|\bfalse\b)/g);
+    
+    return parts.map((part, i) => {
+      if (part === 'const' || part === 'return' || part === 'function') {
+        return <span key={i} className="text-purple-400 font-semibold">{part}</span>;
+      }
+      if (part === 'developer' || part === 'EduSphere') {
+        return <span key={i} className="text-cyan-300 font-semibold">{part}</span>;
+      }
+      if (part === 'true' || part === 'false') {
+        return <span key={i} className="text-amber-400">{part}</span>;
+      }
+      if ((part.startsWith('"') && part.endsWith('"')) || (part.startsWith('`') && part.endsWith('`'))) {
+        return <span key={i} className="text-emerald-300">{part}</span>;
+      }
+      return <span key={i} className="text-slate-200">{part}</span>;
+    });
+  };
+
   return (
     <div className="w-full max-w-lg mx-auto lg:max-w-none">
-      {/* Code Editor Window Card */}
       <div className="rounded-2xl border border-white/15 bg-slate-950/90 backdrop-blur-xl overflow-hidden shadow-[0_0_40px_rgba(0,240,255,0.15)] group hover:border-cyan-500/40 transition-all duration-300">
         
         {/* Title Bar */}
@@ -95,15 +116,7 @@ export default function DeveloperTerminal() {
                 {index + 1}
               </span>
               <span className="table-cell whitespace-pre">
-                {line.startsWith('//') ? (
-                  <span className="text-slate-500 italic">{line}</span>
-                ) : (
-                  line
-                    .replace(/const|return|function/g, (m) => `<span class="text-purple-400 font-semibold">${m}</span>`)
-                    .replace(/developer|EduSphere/g, (m) => `<span class="text-cyan-300 font-semibold">${m}</span>`)
-                    .replace(/"[^"]*"/g, (m) => `<span class="text-emerald-300">${m}</span>`)
-                    .replace(/true|false/g, (m) => `<span class="text-amber-400">${m}</span>`)
-                )}
+                {renderCodeLine(line)}
               </span>
             </div>
           ))}

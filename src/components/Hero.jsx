@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowDown, Code2, Sparkles, Send } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import DeveloperTerminal from './DeveloperTerminal';
-import Mern3DExpander from './Mern3DExpander';
+import Mern3D from './Mern3D';
 
 export default function Hero() {
   return (
@@ -41,9 +41,9 @@ export default function Hero() {
               "I build modern, scalable and user-focused web applications, working across frontend, backend, databases, APIs and deployment."
             </p>
 
-            {/* Interactive 3D MERN Stack Expander Badge */}
-            <div className="max-w-xl">
-              <Mern3DExpander />
+            {/* Interactive 3D MERN Stack Core Visualization */}
+            <div className="max-w-2xl">
+              <Mern3D />
             </div>
 
             {/* Call to Action Buttons */}
