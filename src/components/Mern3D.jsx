@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, OrbitControls, Sphere, Octahedron, Torus, Points, PointMaterial, Html } from '@react-three/drei';
+import { Float, Sphere, Octahedron, Torus, Points, PointMaterial, Html } from '@react-three/drei';
 import * as THREE from 'three';
 
 const techData = {
@@ -10,7 +10,7 @@ const techData = {
     description: 'Document-oriented NoSQL database',
     color: '#10b981',
     posDesktop: [0, 1.85, 0],
-    posMobile: [0, 1.5, 0],
+    posMobile: [0, 1.45, 0],
     icon: '🍃'
   },
   express: {
@@ -19,7 +19,7 @@ const techData = {
     description: 'Lightweight Node.js framework for APIs',
     color: '#f8fafc',
     posDesktop: [2.3, 0, 0],
-    posMobile: [1.65, 0, 0],
+    posMobile: [1.6, 0, 0],
     icon: '⚡'
   },
   react: {
@@ -28,7 +28,7 @@ const techData = {
     description: 'Library for building interactive user interfaces',
     color: '#00f0ff',
     posDesktop: [-2.3, 0, 0],
-    posMobile: [-1.65, 0, 0],
+    posMobile: [-1.6, 0, 0],
     icon: '⚛️'
   },
   node: {
@@ -37,7 +37,7 @@ const techData = {
     description: 'JavaScript runtime for server-side applications',
     color: '#22c55e',
     posDesktop: [0, -1.85, 0],
-    posMobile: [0, -1.5, 0],
+    posMobile: [0, -1.45, 0],
     icon: '🟢'
   }
 };
@@ -264,7 +264,7 @@ export default function Mern3D() {
     <section
       aria-label="MERN Stack — interactive technology visualization"
       tabIndex={0}
-      className="relative w-full py-6 my-4 touch-pan-y"
+      className="relative w-full py-6 my-4"
     >
       <div
         onMouseEnter={() => !isMobile && setIsExpanded(true)}
@@ -274,14 +274,14 @@ export default function Mern3D() {
             setActiveTech(null);
           }
         }}
-        className={`relative w-full rounded-3xl border transition-all duration-500 overflow-hidden bg-slate-950/85 glass-panel touch-pan-y ${
+        className={`relative w-full rounded-3xl border transition-all duration-500 overflow-hidden bg-slate-950/85 glass-panel ${
           isExpanded
             ? 'border-cyan-400/60 shadow-[0_0_50px_rgba(0,240,255,0.25)]'
             : 'border-white/10 hover:border-cyan-500/40'
         }`}
       >
         {/* Title Bar & Status */}
-        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between z-20 relative">
+        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between z-20 relative pointer-events-auto">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-600 to-emerald-500 p-[1px] shadow-[0_0_15px_rgba(0,240,255,0.3)] animate-pulse">
               <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center font-mono font-bold text-xs text-white">
@@ -311,68 +311,58 @@ export default function Mern3D() {
           </button>
         </div>
 
-        {/* 3D Canvas Area with Touch Scroll Pass-Through */}
-        <div className="relative w-full h-[360px] sm:h-[450px] flex items-center justify-center touch-pan-y">
+        {/* 3D Canvas Area with Pointer-Events NONE on Canvas so Page Scroll is 100% Fluid */}
+        <div className="relative w-full h-[360px] sm:h-[450px] flex items-center justify-center">
           {/* Ambient Glows */}
           <div className="absolute w-72 h-72 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none animate-pulse-slow" />
           <div className="absolute w-72 h-72 rounded-full bg-purple-600/20 blur-3xl pointer-events-none delay-500" />
 
           {webGLAvailable ? (
-            <Canvas
-              camera={{ position: [0, 0, isMobile ? 5.2 : 5.8], fov: isMobile ? 52 : 48 }}
-              gl={{ antialias: true, alpha: true }}
-              className={`w-full h-full ${isMobile ? 'pointer-events-none' : ''}`}
-              style={{ touchAction: 'pan-y' }}
-            >
-              <ambientLight intensity={0.8} />
-              <directionalLight position={[10, 10, 5]} intensity={1.8} color="#00f0ff" />
-              <pointLight position={[-10, -10, -5]} intensity={1.2} color="#8b5cf6" />
+            <div className="w-full h-full pointer-events-none">
+              <Canvas
+                camera={{ position: [0, 0, isMobile ? 5.2 : 5.8], fov: isMobile ? 52 : 48 }}
+                gl={{ antialias: true, alpha: true }}
+                className="w-full h-full pointer-events-none"
+                style={{ pointerEvents: 'none' }}
+              >
+                <ambientLight intensity={0.8} />
+                <directionalLight position={[10, 10, 5]} intensity={1.8} color="#00f0ff" />
+                <pointLight position={[-10, -10, -5]} intensity={1.2} color="#8b5cf6" />
 
-              <Mern3DScene
-                isExpanded={isExpanded}
-                activeTech={activeTech}
-                setActiveTech={setActiveTech}
-                expansionProgress={expansionProgress}
-                setExpansionProgress={setExpansionProgress}
-                isMobile={isMobile}
-              />
-
-              <OrbitControls
-                enableZoom={false}
-                enablePan={false}
-                enableRotate={!isMobile} // Disable touch rotation hijacking on mobile so vertical swipe scrolls smoothly!
-                autoRotate={true}
-                autoRotateSpeed={isExpanded ? 0.3 : 1.2}
-                maxPolarAngle={Math.PI / 1.5}
-                minPolarAngle={Math.PI / 2.6}
-              />
-            </Canvas>
+                <Mern3DScene
+                  isExpanded={isExpanded}
+                  activeTech={activeTech}
+                  setActiveTech={setActiveTech}
+                  expansionProgress={expansionProgress}
+                  setExpansionProgress={setExpansionProgress}
+                  isMobile={isMobile}
+                />
+              </Canvas>
+            </div>
           ) : (
             <FallbackMernCss activeTech={activeTech} setActiveTech={setActiveTech} />
           )}
 
-          {/* Mobile Tap Node Selection Pill Grid */}
-          {isMobile && (
-            <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-center gap-1.5 z-30 pointer-events-auto">
-              {Object.entries(techData).map(([key, item]) => (
-                <button
-                  key={key}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (!isExpanded) setIsExpanded(true);
-                    setActiveTech(item);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono transition-all ${
-                    activeTech?.name === item.name
-                      ? 'bg-cyan-950 border-cyan-400 text-cyan-300 font-bold'
-                      : 'bg-slate-900/90 border-white/10 text-slate-300'
-                  }`}
-                >
-                  {item.icon} {item.name}
-                </button>
-              ))}
-            </div>
-          )}
+          {/* Interactive Mobile Technology Quick-Select Pills */}
+          <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-center gap-1.5 z-30 pointer-events-auto">
+            {Object.entries(techData).map(([key, item]) => (
+              <button
+                key={key}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (!isExpanded) setIsExpanded(true);
+                  setActiveTech(item);
+                }}
+                className={`px-3 py-1.5 rounded-xl border text-xs font-mono transition-all shadow-md cursor-pointer ${
+                  activeTech?.name === item.name
+                    ? 'bg-cyan-950 border-cyan-400 text-cyan-300 font-bold scale-105 shadow-[0_0_15px_#00f0ff]'
+                    : 'bg-slate-900/90 border-white/15 text-slate-200 hover:border-cyan-400/50'
+                }`}
+              >
+                {item.icon} {item.name}
+              </button>
+            ))}
+          </div>
 
           {/* Smooth Glass Information Panel on Node Selection */}
           {activeTech && (
@@ -391,7 +381,7 @@ export default function Mern3D() {
                       e.stopPropagation();
                       setActiveTech(null);
                     }}
-                    className="text-slate-400 hover:text-white text-xs font-bold px-1"
+                    className="text-slate-400 hover:text-white text-xs font-bold px-1 cursor-pointer"
                   >
                     ✕
                   </button>
@@ -416,12 +406,12 @@ function FallbackMernCss({ activeTech, setActiveTech }) {
       <div className="w-24 h-24 rounded-full bg-cyan-500/10 border-2 border-cyan-400 flex items-center justify-center text-cyan-300 font-bold font-mono text-xl shadow-[0_0_30px_#00f0ff] animate-pulse">
         MERN
       </div>
-      <div className="grid grid-cols-2 gap-3 max-w-md w-full">
+      <div className="grid grid-cols-2 gap-3 max-w-md w-full pointer-events-auto">
         {Object.entries(techData).map(([key, item]) => (
           <button
             key={key}
             onClick={() => setActiveTech(item)}
-            className="p-3 rounded-xl bg-slate-900 border border-white/10 text-left text-xs font-mono hover:border-cyan-400 transition-colors"
+            className="p-3 rounded-xl bg-slate-900 border border-white/10 text-left text-xs font-mono hover:border-cyan-400 transition-colors cursor-pointer"
           >
             <div className="font-bold text-white mb-1">{item.icon} {item.name}</div>
             <div className="text-[10px] text-slate-400">{item.category}</div>
