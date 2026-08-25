@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowDown, Code2, Sparkles, Send } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import DeveloperTerminal from './DeveloperTerminal';
+import Mern3DExpander from './Mern3DExpander';
 
 export default function Hero() {
   return (
@@ -40,6 +41,11 @@ export default function Hero() {
               "I build modern, scalable and user-focused web applications, working across frontend, backend, databases, APIs and deployment."
             </p>
 
+            {/* Interactive 3D MERN Stack Expander Badge */}
+            <div className="max-w-xl">
+              <Mern3DExpander />
+            </div>
+
             {/* Call to Action Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
@@ -57,19 +63,6 @@ export default function Hero() {
                 <span>Let's Connect</span>
                 <Send className="w-4 h-4 text-cyan-400 group-hover:translate-x-1 transition-transform" />
               </a>
-            </div>
-
-            {/* Quick Tech Tags */}
-            <div className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono text-slate-400 mr-2">CORE STACK:</span>
-              {['React.js', 'Node.js', 'Express', 'MongoDB', 'REST APIs', 'Docker'].map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-md bg-slate-900/80 border border-white/5 text-[11px] font-mono text-cyan-300/90"
-                >
-                  {tech}
-                </span>
-              ))}
             </div>
 
             {/* Social quick links */}
@@ -97,7 +90,7 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Developer Terminal Code Card (Replacing 3D canvas) */}
+          {/* Right Column: Developer Terminal Code Card */}
           <div className="lg:col-span-5 relative flex justify-center">
             <DeveloperTerminal />
           </div>
