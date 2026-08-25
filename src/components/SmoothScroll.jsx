@@ -1,28 +1,51 @@
 import React, { useEffect } from 'react';
-import Lenis from 'lenis';
 
 export default function SmoothScroll({ children }) {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.1,
-      touchMultiplier: 1.8,
-    });
+    let lenisInstance = null;
+    let animationFrameId = null;
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+    const initLenis = async () => {
+      try {
+        const LenisModule = await import('lenis');
+        const Lenis = LenisModule.default || LenisModule;
 
-    const animationId = requestAnimationFrame(raf);
+        lenisInstance = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 1.1,
+          touchMultiplier: 1.8,
+        });
+
+        function raf(time) {
+          if (lenisInstance) {
+            lenisInstance.raf(time);
+            animationFrameId = requestAnimationFrame(raf);
+          }
+        }
+
+        animationFrameId = requestAnimationFrame(raf);
+      } catch (err) {
+        console.warn('Lenis smooth scroll fallback:', err);
+      }
+    };
+
+    initLenis();
 
     return () => {
-      cancelAnimationFrame(animationId);
-      lenis.destroy();
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
+      if (lenisInstance) {
+        try {
+          lenisInstance.destroy();
+        } catch (e) {
+          // Ignore destruction errors
+        }
+      }
     };
   }, []);
 
