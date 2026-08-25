@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowDown, Code2, Sparkles, Send, ExternalLink } from 'lucide-react';
+import { ArrowDown, Code2, Sparkles, Send } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
-import Hero3DCore from './3d/Hero3DCore';
+import DeveloperTerminal from './DeveloperTerminal';
 
 export default function Hero() {
   return (
@@ -97,9 +97,9 @@ export default function Hero() {
 
           </div>
 
-          {/* Right 3D Visual Core */}
+          {/* Right Column: Developer Terminal Code Card (Replacing 3D canvas) */}
           <div className="lg:col-span-5 relative flex justify-center">
-            <Hero3DCore />
+            <DeveloperTerminal />
           </div>
 
         </div>
