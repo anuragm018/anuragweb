@@ -7,6 +7,11 @@ export default function SmoothScroll({ children }) {
 
     const initLenis = async () => {
       try {
+        // Disable Lenis on touch/mobile devices to prevent native scroll hijacking
+        if ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768) {
+          return;
+        }
+
         const LenisModule = await import('lenis');
         const Lenis = LenisModule.default || LenisModule;
 
@@ -17,7 +22,7 @@ export default function SmoothScroll({ children }) {
           gestureOrientation: 'vertical',
           smoothWheel: true,
           wheelMultiplier: 1.1,
-          touchMultiplier: 1.8,
+          touchMultiplier: 0, // Never hijack touch on mobile
         });
 
         function raf(time) {

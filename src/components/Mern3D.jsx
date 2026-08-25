@@ -86,7 +86,6 @@ function Mern3DScene({ isExpanded, activeTech, setActiveTech, expansionProgress,
   const groupRef = useRef();
 
   useFrame((state, delta) => {
-    // Lerp expansion factor smooth interpolation (0 -> 1)
     const targetExpansion = isExpanded ? 1 : 0;
     setExpansionProgress((prev) => THREE.MathUtils.lerp(prev, targetExpansion, delta * 6));
 
@@ -180,8 +179,10 @@ function Mern3DScene({ isExpanded, activeTech, setActiveTech, expansionProgress,
                     }
                   }}
                   onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveTech(item);
+                    if (!isMobile) {
+                      e.stopPropagation();
+                      setActiveTech(item);
+                    }
                   }}
                   scale={isNodeHovered ? 1.25 : 1}
                 >
@@ -205,15 +206,17 @@ function Mern3DScene({ isExpanded, activeTech, setActiveTech, expansionProgress,
                     transition: 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
                     opacity: expansionProgress > 0.3 ? 1 : 0,
                     transform: `scale(${expansionProgress > 0.3 ? 1 : 0.8})`,
-                    pointerEvents: expansionProgress > 0.3 ? 'auto' : 'none'
+                    pointerEvents: isMobile ? 'none' : (expansionProgress > 0.3 ? 'auto' : 'none')
                   }}
                 >
                   <div
                     onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveTech(item);
+                      if (!isMobile) {
+                        e.stopPropagation();
+                        setActiveTech(item);
+                      }
                     }}
-                    className={`px-3.5 py-1.5 rounded-xl border text-xs font-mono font-bold whitespace-nowrap cursor-pointer transition-all duration-300 shadow-lg ${
+                    className={`px-3.5 py-1.5 rounded-xl border text-xs font-mono font-bold whitespace-nowrap transition-all duration-300 shadow-lg ${
                       isNodeHovered
                         ? 'bg-slate-900 border-cyan-400 text-cyan-300 shadow-[0_0_20px_#00f0ff] scale-110'
                         : 'bg-slate-950/95 border-white/15 text-slate-200 hover:border-cyan-400/60'
@@ -263,7 +266,6 @@ export default function Mern3D() {
   return (
     <section
       aria-label="MERN Stack — interactive technology visualization"
-      tabIndex={0}
       className="relative w-full py-6 my-4"
     >
       <div
@@ -294,7 +296,7 @@ export default function Mern3D() {
               </h3>
               <p className="text-xs font-mono text-cyan-400">
                 {isExpanded
-                  ? '⚡ Tap technology nodes to inspect details'
+                  ? '⚡ Tap technology pills to inspect details'
                   : 'Tap Expand button to view 3D MERN stack'}
               </p>
             </div>
@@ -305,14 +307,14 @@ export default function Mern3D() {
               e.stopPropagation();
               setIsExpanded(!isExpanded);
             }}
-            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs font-mono text-cyan-300 hover:bg-cyan-950 transition-colors shadow-sm cursor-pointer z-30"
+            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs font-mono text-cyan-300 hover:bg-cyan-950 transition-colors shadow-sm cursor-pointer z-30 pointer-events-auto"
           >
             {isExpanded ? 'Collapse' : 'Expand'}
           </button>
         </div>
 
-        {/* 3D Canvas Area with Pointer-Events NONE on Canvas so Page Scroll is 100% Fluid */}
-        <div className="relative w-full h-[360px] sm:h-[450px] flex items-center justify-center">
+        {/* 3D Canvas Area with Pointer Events NONE on Mobile so Touch Scroll NEVER Hijacks Mobile Page Scroll */}
+        <div className="relative w-full h-[360px] sm:h-[450px] flex items-center justify-center pointer-events-none sm:pointer-events-auto">
           {/* Ambient Glows */}
           <div className="absolute w-72 h-72 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none animate-pulse-slow" />
           <div className="absolute w-72 h-72 rounded-full bg-purple-600/20 blur-3xl pointer-events-none delay-500" />
@@ -343,7 +345,7 @@ export default function Mern3D() {
             <FallbackMernCss activeTech={activeTech} setActiveTech={setActiveTech} />
           )}
 
-          {/* Interactive Mobile Technology Quick-Select Pills */}
+          {/* Mobile Technology Quick-Select Pills (Explicit Pointer Events AUTO) */}
           <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-center gap-1.5 z-30 pointer-events-auto">
             {Object.entries(techData).map(([key, item]) => (
               <button
@@ -353,7 +355,7 @@ export default function Mern3D() {
                   if (!isExpanded) setIsExpanded(true);
                   setActiveTech(item);
                 }}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-mono transition-all shadow-md cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl border text-xs font-mono transition-all shadow-md cursor-pointer pointer-events-auto ${
                   activeTech?.name === item.name
                     ? 'bg-cyan-950 border-cyan-400 text-cyan-300 font-bold scale-105 shadow-[0_0_15px_#00f0ff]'
                     : 'bg-slate-900/90 border-white/15 text-slate-200 hover:border-cyan-400/50'
@@ -381,7 +383,7 @@ export default function Mern3D() {
                       e.stopPropagation();
                       setActiveTech(null);
                     }}
-                    className="text-slate-400 hover:text-white text-xs font-bold px-1 cursor-pointer"
+                    className="text-slate-400 hover:text-white text-xs font-bold px-1 cursor-pointer pointer-events-auto"
                   >
                     ✕
                   </button>
@@ -411,7 +413,7 @@ function FallbackMernCss({ activeTech, setActiveTech }) {
           <button
             key={key}
             onClick={() => setActiveTech(item)}
-            className="p-3 rounded-xl bg-slate-900 border border-white/10 text-left text-xs font-mono hover:border-cyan-400 transition-colors cursor-pointer"
+            className="p-3 rounded-xl bg-slate-900 border border-white/10 text-left text-xs font-mono hover:border-cyan-400 transition-colors cursor-pointer pointer-events-auto"
           >
             <div className="font-bold text-white mb-1">{item.icon} {item.name}</div>
             <div className="text-[10px] text-slate-400">{item.category}</div>
