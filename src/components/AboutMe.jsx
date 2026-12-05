@@ -80,7 +80,7 @@ export default function AboutMe() {
             ABOUT <span className="text-gradient-cyan">ME</span>
           </h2>
           <p className="text-slate-300 text-base sm:text-lg font-light leading-relaxed">
-            A <span className="text-gradient-cyan font-semibold">Full Stack Developer</span> who enjoys turning ideas into functional, scalable and visually polished web applications.
+            An MCA student and <span className="text-gradient-cyan font-semibold">Full Stack Developer</span> focused on building practical, scalable web products with clean UI, reliable APIs, and thoughtful AI integration.
           </p>
         </div>
 

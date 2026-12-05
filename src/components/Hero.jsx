@@ -34,11 +34,14 @@ export default function Hero() {
                   FULL STACK DEVELOPER
                 </span>
               </div>
+              <p className="text-sm sm:text-base font-mono text-slate-400">
+                MERN Stack Developer | AI Integration Enthusiast
+              </p>
             </div>
 
             {/* Short Introduction */}
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
-              "I build modern, scalable and user-focused web applications, working across frontend, backend, databases, APIs and deployment."
+              "MCA student and full-stack developer building modern, user-focused web applications across frontend, backend, databases, APIs, and deployment."
             </p>
 
             {/* Interactive 3D MERN Stack Core Visualization */}

@@ -1,79 +1,72 @@
 import React, { useState } from 'react';
-import { Code, Database, Server, Key, Wrench, Container, Terminal, Filter } from 'lucide-react';
+import { Code, Database, Server, Wrench, Terminal, Bot } from 'lucide-react';
 
 const techCategories = [
-  {
-    category: 'Frontend',
-    icon: Code,
-    color: 'from-cyan-500 to-blue-500',
-    skills: [
-      { name: 'React.js', level: 'Building', desc: 'Component architecture, Hooks, Custom Hooks, JSX, React Router.' },
-      { name: 'JavaScript (ES6+)', level: 'Comfortable', desc: 'Async/Await, Promises, Closures, DOM manipulation, Array methods.' },
-      { name: 'HTML5', level: 'Comfortable', desc: 'Semantic tags, Accessibility (ARIA), SEO best practices, Forms.' },
-      { name: 'CSS3', level: 'Comfortable', desc: 'Flexbox, Grid, Animations, Responsive layouts, CSS Variables.' },
-      { name: 'Tailwind CSS', level: 'Building', desc: 'Utility-first styling, Custom theme extension, Glassmorphism, Dark mode.' },
-    ]
-  },
-  {
-    category: 'Backend',
-    icon: Server,
-    color: 'from-blue-500 to-indigo-500',
-    skills: [
-      { name: 'Node.js', level: 'Building', desc: 'Event loop, Asynchronous I/O, NPM ecosystem, Module system.' },
-      { name: 'Express.js', level: 'Building', desc: 'Middleware pipelines, Routing, Controller logic, Error handlers.' },
-      { name: 'REST APIs', level: 'Building', desc: 'HTTP methods, Status codes, JSON payloads, Query params, API design.' },
-    ]
-  },
-  {
-    category: 'Database',
-    icon: Database,
-    color: 'from-purple-500 to-indigo-500',
-    skills: [
-      { name: 'MongoDB', level: 'Building', desc: 'NoSQL document database, Collections, Aggregation pipelines.' },
-      { name: 'Mongoose', level: 'Building', desc: 'Schema definitions, Validation rules, Population references, Middleware.' },
-      { name: 'MySQL', level: 'Learning', desc: 'Relational database schemas, Tables, SQL queries, Foreign keys.' },
-      { name: 'PostgreSQL', level: 'Learning', desc: 'Object-relational DB, ACID transactions, Structured schemas.' },
-    ]
-  },
-  {
-    category: 'Authentication',
-    icon: Key,
-    color: 'from-pink-500 to-rose-500',
-    skills: [
-      { name: 'JWT (JSON Web Tokens)', level: 'Building', desc: 'Stateless user authentication, Access/Refresh tokens, Auth middleware.' },
-      { name: 'Context API', level: 'Building', desc: 'React global state management for auth state and theme persistence.' },
-    ]
-  },
-  {
-    category: 'Tools',
-    icon: Wrench,
-    color: 'from-amber-500 to-orange-500',
-    skills: [
-      { name: 'Git', level: 'Comfortable', desc: 'Version control, Branching, Merging, Commits, Reverting.' },
-      { name: 'GitHub', level: 'Comfortable', desc: 'Repository management, Pull requests, Issues, Open source.' },
-      { name: 'VS Code', level: 'Comfortable', desc: 'Primary IDE setup, Extensions, Debugging, Workspace configs.' },
-      { name: 'Postman', level: 'Building', desc: 'API testing, Request collections, Environment variables, Testing routes.' },
-      { name: 'Thunder Client', level: 'Comfortable', desc: 'Lightweight REST API client inside VS Code.' },
-    ]
-  },
-  {
-    category: 'DevOps & Deployment',
-    icon: Container,
-    color: 'from-emerald-500 to-teal-500',
-    skills: [
-      { name: 'Docker', level: 'Learning', desc: 'Containerizing applications, Dockerfiles, Port mapping, Environments.' },
-      { name: 'Hosting & Deployment', level: 'Building', desc: 'Deploying frontend and backend services to platforms like Vercel & Render.' },
-    ]
-  },
   {
     category: 'Programming Languages',
     icon: Terminal,
     color: 'from-cyan-400 to-purple-500',
     skills: [
-      { name: 'Java', level: 'Learning', desc: 'Object-Oriented Programming (OOP), Classes, Inheritance, Collections.' },
-      { name: 'Python', level: 'Learning', desc: 'Scripting, Data structures, Algorithms, Problem solving.' },
-      { name: 'C', level: 'Learning', desc: 'Pointers, Memory management, Fundamentals of programming.' },
-      { name: 'C++', level: 'Learning', desc: 'Object-oriented concepts, STL containers, Competitive basics.' },
+      { name: 'JavaScript (ES6+)', level: 'Comfortable', desc: 'Async/await, modules, array methods, DOM, and app logic.' },
+      { name: 'Python', level: 'Learning', desc: 'Scripting fundamentals, data structures, and problem solving.' },
+      { name: 'SQL', level: 'Learning', desc: 'Relational queries, joins, and schema-aware data access.' },
+    ]
+  },
+  {
+    category: 'Frontend Development',
+    icon: Code,
+    color: 'from-cyan-500 to-blue-500',
+    skills: [
+      { name: 'React.js', level: 'Building', desc: 'Component architecture, hooks, state, routing, and reusable UI.' },
+      { name: 'HTML5', level: 'Comfortable', desc: 'Semantic markup, accessible forms, and structured layouts.' },
+      { name: 'CSS3', level: 'Comfortable', desc: 'Responsive layouts, Flexbox/Grid, and UI styling.' },
+      { name: 'Tailwind CSS', level: 'Building', desc: 'Utility-first styling, responsive design, and consistent UI systems.' },
+      { name: 'Vite', level: 'Building', desc: 'Fast React project setup, dev workflow, and production builds.' },
+    ]
+  },
+  {
+    category: 'Backend Development',
+    icon: Server,
+    color: 'from-blue-500 to-indigo-500',
+    skills: [
+      { name: 'Node.js', level: 'Building', desc: 'Server-side JavaScript runtime and backend service logic.' },
+      { name: 'Express.js', level: 'Building', desc: 'REST APIs, routing, middleware, validation, and error handling.' },
+      { name: 'REST API Development', level: 'Building', desc: 'Resource-based endpoints, HTTP methods, and JSON responses.' },
+      { name: 'JWT Authentication', level: 'Building', desc: 'Access/refresh token flows, protected routes, and auth middleware.' },
+    ]
+  },
+  {
+    category: 'Database Management',
+    icon: Database,
+    color: 'from-purple-500 to-indigo-500',
+    skills: [
+      { name: 'MongoDB', level: 'Building', desc: 'Document data modeling and CRUD operations for MERN apps.' },
+      { name: 'Mongoose', level: 'Building', desc: 'Schemas, validation, and model-based MongoDB access.' },
+      { name: 'PostgreSQL', level: 'Building', desc: 'Relational database usage for production-ready app data.' },
+      { name: 'Prisma ORM', level: 'Building', desc: 'Schema modeling, migrations, and type-safe database queries.' },
+    ]
+  },
+  {
+    category: 'AI Integration',
+    icon: Bot,
+    color: 'from-pink-500 to-rose-500',
+    skills: [
+      { name: 'Groq API', level: 'Building', desc: 'Integrated LLM-based resume analysis with structured outputs.' },
+      { name: 'LLM Integration', level: 'Building', desc: 'Connecting app workflows to AI services and handling responses.' },
+      { name: 'Prompt Engineering', level: 'Building', desc: 'Designing prompts with structured context for reliable AI results.' },
+    ]
+  },
+  {
+    category: 'Tools & Deployment',
+    icon: Wrench,
+    color: 'from-emerald-500 to-teal-500',
+    skills: [
+      { name: 'Git & GitHub', level: 'Comfortable', desc: 'Version control, repositories, and project collaboration workflow.' },
+      { name: 'VS Code', level: 'Comfortable', desc: 'Daily development, debugging, and project organization.' },
+      { name: 'Postman', level: 'Building', desc: 'API testing, request validation, and auth/debug workflows.' },
+      { name: 'Vercel', level: 'Building', desc: 'Frontend deployment and environment configuration.' },
+      { name: 'Render', level: 'Building', desc: 'Backend deployment, health checks, and production configuration.' },
+      { name: 'Neon', level: 'Building', desc: 'Managed PostgreSQL hosting for cloud-backed applications.' },
     ]
   }
 ];
@@ -98,7 +91,7 @@ export default function TechStack() {
             TECH <span className="text-gradient-cyan">STACK</span>
           </h2>
           <p className="text-slate-300 text-base sm:text-lg font-light">
-            Interactive constellation of tools, frameworks, databases, and languages I build with.
+            Technologies I have used across my projects, organized by how I apply them in real development work.
           </p>
         </div>
 

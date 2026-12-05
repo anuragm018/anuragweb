@@ -63,7 +63,7 @@ export default function EduSphereSpotlight() {
             FEATURED <span className="text-gradient-cyan">PROJECT</span>
           </h2>
           <p className="text-slate-300 text-base sm:text-lg font-light">
-            EduSphere — Full Stack Learning Management System (LMS)
+            EduSphere - Full Stack Learning Management System (LMS)
           </p>
         </div>
 

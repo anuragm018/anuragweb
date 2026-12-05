@@ -5,31 +5,31 @@ const codeTabs = [
   {
     id: 'developer',
     name: 'anurag.config.js',
-    code: `// Anurag — Full Stack Developer Identity
+    code: `// Anurag - Full Stack Developer Identity
 const developer = {
   name: "Anurag",
   role: "Full Stack Developer",
+  focus: ["MERN Stack", "AI Integration"],
   coreStack: ["React.js", "Node.js", "Express.js", "MongoDB"],
-  tools: ["REST APIs", "JWT Auth", "Tailwind CSS", "Docker"],
-  architecture: "End-to-End MERN Stack Architecture",
-  status: "Available for Opportunities",
-  build: () => "Scalable & Modern Web Applications"
+  alsoUsing: ["PostgreSQL", "Prisma", "Groq API"],
+  status: "Open to Internships & Fresher Roles",
+  build: () => "Practical, scalable web applications"
 };
 
 console.log(\`Ready to build with \${developer.name}\`);`
   },
   {
-    id: 'edusphere',
-    name: 'EduSphere.lms.js',
-    code: `// Flagship LMS Platform Architecture
-const EduSphere = {
-  type: "Full Stack Learning Management System",
-  portals: ["Admin", "Instructor", "Student"],
-  frontend: "React.js + Tailwind CSS",
+    id: 'fitly',
+    name: 'Fitly.ai.js',
+    code: `// AI-Powered Resume Analyzer
+const Fitly = {
+  type: "AI Resume Analysis Platform",
+  frontend: "React.js + Vite + Tailwind CSS",
   backend: "Node.js + Express REST API",
-  database: "MongoDB + Mongoose ODM",
-  auth: "Stateless JWT Sessions",
-  features: ["Enrollments", "Assessments", "Payments"]
+  database: "PostgreSQL + Prisma ORM (Neon)",
+  ai: "Groq API (LLM integration)",
+  auth: "JWT access & refresh tokens",
+  features: ["Resume PDF parsing", "JD matching", "AI insights"]
 };`
   }
 ];

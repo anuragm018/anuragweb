@@ -1,25 +1,26 @@
 import React from 'react';
-import { ExternalLink, Sparkles, Code2, Server, Globe } from 'lucide-react';
+import { ExternalLink, Sparkles } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 const projectList = [
+  {
+    name: 'Fitly - AI-Powered Resume Analyzer',
+    subtitle: 'Resume Analysis & Job Match Platform',
+    type: 'Full Stack AI App',
+    status: 'Live',
+    tech: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma ORM', 'Groq API', 'JWT Auth', 'Tailwind CSS'],
+    desc: 'AI-powered resume analysis platform that helps job seekers evaluate resumes against job descriptions. It parses uploaded resumes, compares role requirements, and generates AI-assisted match insights and improvement suggestions.',
+    github: 'https://github.com/anuragm018/fitly',
+    live: 'https://fitly-lyart.vercel.app',
+    featured: true
+  },
   {
     name: 'EduSphere LMS',
     subtitle: 'Full Stack Learning Management System',
     type: 'Full Stack Web App',
     status: 'Active Development',
-    tech: ['React.js', 'Node.js', 'Express', 'MongoDB', 'JWT Auth'],
-    desc: 'Multi-role LMS featuring admin management, instructor studio, student progress tracking, assessment quizzes, and payment handling.',
-    github: 'https://github.com/anuragm018',
-    featured: true
-  },
-  {
-    name: 'Full Stack API & Microservice Hub',
-    subtitle: 'RESTful Backend Architecture',
-    type: 'Backend System',
-    status: 'Completed / Learning',
-    tech: ['Node.js', 'Express.js', 'MongoDB', 'Postman', 'Docker'],
-    desc: 'Scalable RESTful API service supporting JWT stateless auth, user roles, file upload middleware, and structured error logs.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT Auth'],
+    desc: 'Multi-role LMS with admin, instructor, and student workflows for course management, enrollments, assessments, and learning progress tracking.',
     github: 'https://github.com/anuragm018',
     featured: false
   },
@@ -27,9 +28,9 @@ const projectList = [
     name: 'Interactive 3D Portfolio Platform',
     subtitle: 'Developer Identity Showcase',
     type: 'Frontend & 3D Web',
-    status: 'Production',
+    status: 'Live',
     tech: ['React.js', 'Three.js', 'R3F', 'Tailwind CSS', 'Vite'],
-    desc: 'Futuristic portfolio website built with 3D canvas rendering, custom cursor, glassmorphism UI, and real-time GitHub API integration.',
+    desc: 'Personal portfolio built with React and Three.js to showcase projects, skills, and GitHub activity through an interactive, responsive interface.',
     github: 'https://github.com/anuragm018',
     featured: false
   }
@@ -49,7 +50,7 @@ export default function OtherProjects() {
             PROJECT <span className="text-gradient-cyan">PORTFOLIO</span>
           </h2>
           <p className="text-slate-300 text-base sm:text-lg font-light">
-            Real-world applications built to solve technical and user-centric problems.
+            Selected projects that show my full-stack development work, including AI-powered application features.
           </p>
         </div>
 
@@ -96,16 +97,27 @@ export default function OtherProjects() {
                   ))}
                 </div>
 
-                {/* Footer Link */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                {/* Footer Links */}
+                <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-300 hover:text-white hover:border-cyan-400 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 border border-white/10 text-xs font-mono text-slate-300 hover:text-white hover:border-cyan-500/30 transition-colors"
                   >
                     <GithubIcon className="w-4 h-4" />
-                    <span>View Repository</span>
+                    <span>GitHub Repository</span>
                   </a>
                 </div>
               </div>

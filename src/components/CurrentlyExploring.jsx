@@ -2,14 +2,14 @@ import React from 'react';
 import { Sparkles, Compass, Cpu, Server, Container, Cloud, Database, Bot, Zap, Network } from 'lucide-react';
 
 const exploringTopics = [
-  { title: 'Advanced Full Stack Development', icon: Cpu, desc: 'Next.js SSR/SSG patterns, server components, and scalable frontend state.' },
-  { title: 'Backend Architecture', icon: Server, desc: 'Microservices vs monolithic patterns, message queues, and async jobs.' },
-  { title: 'System Design', icon: Network, desc: 'Load balancing, caching strategies (Redis), and horizontal scalability.' },
-  { title: 'Docker & Containerization', icon: Container, desc: 'Multi-stage Docker builds, docker-compose orchestrations, and networking.' },
-  { title: 'Cloud Technologies', icon: Cloud, desc: 'Serverless deployment, AWS S3 storage buckets, and CDN caching.' },
-  { title: 'Database Design & Indexing', icon: Database, desc: 'Query performance tuning, B-tree indexes, aggregation pipelines.' },
-  { title: 'AI Integration in Web Apps', icon: Bot, desc: 'Connecting LLM APIs, vector embeddings, and intelligent search features.' },
-  { title: 'Performance Optimization', icon: Zap, desc: 'Lighthouse score optimization, code splitting, asset compression.' },
+  { title: 'Advanced Full Stack Development', icon: Cpu, desc: 'Building deeper MERN workflows with cleaner architecture and better UX.' },
+  { title: 'Backend Architecture', icon: Server, desc: 'API design, middleware patterns, validation, and maintainable services.' },
+  { title: 'System Design Basics', icon: Network, desc: 'Learning practical scalability, caching, and reliability fundamentals.' },
+  { title: 'Docker & Containerization', icon: Container, desc: 'Containerizing apps for consistent local and deployment environments.' },
+  { title: 'Cloud Deployment', icon: Cloud, desc: 'Improving deployment workflows, environment config, and production readiness.' },
+  { title: 'Database Design & Indexing', icon: Database, desc: 'Schema design, query performance, and relational/document tradeoffs.' },
+  { title: 'AI Integration in Web Apps', icon: Bot, desc: 'Using LLM APIs for practical product features like resume analysis.' },
+  { title: 'Performance Optimization', icon: Zap, desc: 'Improving frontend responsiveness, load time, and API efficiency.' },
 ];
 
 export default function CurrentlyExploring() {

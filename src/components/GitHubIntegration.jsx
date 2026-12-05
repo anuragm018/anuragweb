@@ -34,35 +34,35 @@ export default function GitHubIntegration() {
         followers: 15,
         following: 18,
         html_url: 'https://github.com/anuragm018',
-        bio: 'Full Stack Developer | React | Node.js | MERN Stack'
+        bio: 'Full Stack Developer | MERN Stack | AI Integration Enthusiast'
       });
       setRepos([
         {
           id: 1,
+          name: 'fitly',
+          description: 'AI-powered resume analyzer that compares resumes with job descriptions and generates match insights.',
+          html_url: 'https://github.com/anuragm018/fitly',
+          language: 'JavaScript',
+          stargazers_count: 0,
+          forks_count: 0
+        },
+        {
+          id: 2,
           name: 'EduSphere-LMS',
           description: 'Full Stack Learning Management System built with React, Node.js, Express, and MongoDB.',
           html_url: 'https://github.com/anuragm018',
           language: 'JavaScript',
-          stargazers_count: 5,
-          forks_count: 2
-        },
-        {
-          id: 2,
-          name: 'FullStack-REST-API-Service',
-          description: 'Production-structured REST API with JWT authentication and MongoDB schemas.',
-          html_url: 'https://github.com/anuragm018',
-          language: 'JavaScript',
-          stargazers_count: 3,
-          forks_count: 1
+          stargazers_count: 0,
+          forks_count: 0
         },
         {
           id: 3,
-          name: '3D-Portfolio-Website',
-          description: 'Modern developer portfolio created with React, Three.js, and Tailwind CSS.',
+          name: 'portfolio',
+          description: 'Personal developer portfolio built with React, Vite, Tailwind CSS, and Three.js.',
           html_url: 'https://github.com/anuragm018',
           language: 'JavaScript',
-          stargazers_count: 4,
-          forks_count: 1
+          stargazers_count: 0,
+          forks_count: 0
         }
       ]);
     } finally {

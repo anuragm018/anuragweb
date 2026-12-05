@@ -16,7 +16,7 @@ export default function Footer() {
             <Terminal className="w-4 h-4 text-cyan-400" />
             <span>ANURAG<span className="text-cyan-400">.</span></span>
           </a>
-          <p className="text-slate-400 font-mono">Full Stack Developer</p>
+          <p className="text-slate-400 font-mono">Full Stack Developer | MERN Stack | AI Integration Enthusiast</p>
           <p className="text-slate-500 font-light italic">"Built with curiosity, code and continuous learning."</p>
         </div>
 

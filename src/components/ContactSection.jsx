@@ -141,7 +141,7 @@ export default function ContactSection() {
             <div className="p-6 rounded-2xl bg-cyan-950/30 border border-cyan-500/20 text-xs font-mono text-cyan-300 space-y-2">
               <span className="font-bold">// RECRUITER SUMMARY</span>
               <p className="text-slate-300 font-light leading-relaxed">
-                Anurag is a Full Stack Developer actively seeking developer roles, engineering opportunities, and project collaborations.
+                MCA student and Full Stack Developer (MERN) with hands-on AI integration experience, open to software developer internships and fresher opportunities.
               </p>
             </div>
 
